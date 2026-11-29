@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas A. Martins — Segurança da Informação · UFU</title>
+<meta name="description" content="Lucas A. Martins — mestrando em Engenharia Elétrica (PPGEELT/UFU). Pesquisa em detecção de intrusão para tráfego IEC 61850 GOOSE com LLMs e planos de dados programáveis (P4/Intel Tofino).">
+<meta name="author" content="Lucas Albino Martins">
+<link rel="canonical" href="https://pwned.com.br/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Lucas A. Martins — Segurança da Informação">
+<meta property="og:description" content="Detecção de intrusão em subestações digitais (IEC 61850 GOOSE) com LLMs e P4/Tofino.">
+<meta property="og:url" content="https://pwned.com.br/">
+<meta name="theme-color" content="#0a1f4d">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/brand/favicon.png">
+<meta property="og:image" content="https://pwned.com.br/assets/img/brand/logomarca-horizontal-cor.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // aplica o tema antes de pintar a página (evita "piscar")
+  (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Lucas Albino Martins",
+  "alternateName": "Lucas A. Martins",
+  "url": "https://pwned.com.br/",
+  "email": "mailto:lucas.martins@ufu.br",
+  "jobTitle": "Mestrando em Engenharia Elétrica",
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "Universidade Federal de Uberlândia"},
+  "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0001-9451-156X"},
+  "sameAs": [
+    "https://orcid.org/0009-0001-9451-156X",
+    "http://lattes.cnpq.br/9044670798242288",
+    "https://scholar.google.com.br/citations?user=w0TW6vgAAAAJ",
+    "https://github.com/lucastuxnet",
+    "https://www.linkedin.com/in/lucasmartinns/"
+  ],
+  "knowsAbout": ["IEC 61850", "GOOSE", "Detecção de intrusão", "Large Language Models", "P4", "Intel Tofino", "Segurança de redes"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===================== Barra superior ===================== -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="logo" href="#" aria-label="Início">
+      <img class="logo__mark logo__mark--light" src="assets/img/brand/simbolo-cor.svg" alt="" width="36" height="36">
+      <img class="logo__mark logo__mark--dark" src="assets/img/brand/simbolo-escuro.svg" alt="" width="36" height="36">
+      <span class="logo__text">pwned<span>.com.br</span></span>
+    </a>
+
+    <label class="search" for="q">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.42 1.42-4.24-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+      <input id="q" type="search" placeholder="Buscar publicações, projetos, tópicos…" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+
+    <div class="topbar__actions">
+      <a class="orcid-pill" href="https://orcid.org/0009-0001-9451-156X" target="_blank" rel="noopener" title="Perfil ORCID">
+        <svg class="orcid-icon" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg>
+        <span>ORCID</span>
+      </a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0-5 1 3h-2l1-3Zm0 20-1-3h2l-1 3ZM2 12l3-1v2l-3-1Zm20 0-3 1v-2l3 1ZM4.9 4.9l2.8 1.4-1.4 1.4-1.4-2.8Zm14.2 14.2-2.8-1.4 1.4-1.4 1.4 2.8ZM4.9 19.1l1.4-2.8 1.4 1.4-2.8 1.4ZM19.1 4.9l-1.4 2.8-1.4-1.4 2.8-1.4Z"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a8.5 8.5 0 1 0 11.3 11.3Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout" id="conteudo">
+
+  <!-- ===================== Coluna de perfil ===================== -->
+  <aside class="profile" aria-label="Perfil">
+    <div class="card profile__card">
+      <div class="avatar" aria-hidden="true"><span>LM</span></div>
+      <h1 class="profile__name">Lucas A. Martins</h1>
+      <p class="profile__full">Lucas Albino Martins</p>
+      <p class="profile__role">Mestrando em Engenharia Elétrica · Pesquisador em Segurança da Informação</p>
+      <p class="profile__aff">
+        <a href="https://ufu.br" target="_blank" rel="noopener">Universidade Federal de Uberlândia</a>
+      </p>
+      <p class="profile__meta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 16.2-3.5-3.5L4 14.2l5 5 11-11-1.4-1.4z"/></svg>
+        E-mail verificado em <strong>ufu.br</strong>
+      </p>
+      <p class="profile__meta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>
+        Uberlândia, MG · Brasil
+      </p>
+
+      <div class="profile__cta">
+        <a class="btn btn--primary" href="mailto:lucas.martins@ufu.br">Contato</a>
+        <a class="btn" href="#publicacoes">Publicações</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">Interesses de pesquisa</h2>
+      <ul class="chips" id="interests">
+        <li><button type="button" data-q="IEC 61850">IEC 61850</button></li>
+        <li><button type="button" data-q="GOOSE">GOOSE</button></li>
+        <li><button type="button" data-q="detecção de intrusão">Detecção de intrusão</button></li>
+        <li><button type="button" data-q="LLM">LLMs</button></li>
+        <li><button type="button" data-q="P4">P4</button></li>
+        <li><button type="button" data-q="Tofino">Intel Tofino</button></li>
+        <li><button type="button" data-q="subestação">Subestações digitais</button></li>
+        <li><button type="button" data-q="smart grid">Smart grids</button></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">Identificadores e perfis</h2>
+      <ul class="ids">
+        <li>
+          <a href="https://orcid.org/0009-0001-9451-156X" target="_blank" rel="noopener">
+            <span class="ids__icon ids__icon--orcid">iD</span>
+            <span class="ids__body"><span class="ids__label">ORCID</span><span class="ids__value">0009-0001-9451-156X</span></span>
+          </a>
+          <button class="copy" type="button" data-copy="https://orcid.org/0009-0001-9451-156X" aria-label="Copiar link do ORCID">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
+          </button>
+        </li>
+        <li>
+          <a href="http://lattes.cnpq.br/9044670798242288" target="_blank" rel="noopener">
+            <span class="ids__icon ids__icon--lattes">L</span>
+            <span class="ids__body"><span class="ids__label">Currículo Lattes</span><span class="ids__value">9044670798242288</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=w0TW6vgAAAAJ" target="_blank" rel="noopener">
+            <span class="ids__icon ids__icon--scholar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 9.9V17l6 3.3 6-3.3v-4.1l-6 3.3-6-3.3Z"/></svg>
+            </span>
+            <span class="ids__body"><span class="ids__label">Google Scholar</span><span class="ids__value">w0TW6vgAAAAJ</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/lucastuxnet" target="_blank" rel="noopener">
+            <span class="ids__icon ids__icon--gh">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            </span>
+            <span class="ids__body"><span class="ids__label">GitHub</span><span class="ids__value">@lucastuxnet</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/lucasmartinns/" target="_blank" rel="noopener">
+            <span class="ids__icon ids__icon--in">in</span>
+            <span class="ids__body"><span class="ids__label">LinkedIn</span><span class="ids__value">lucasmartinns</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">Grupo de pesquisa</h2>
+      <a class="group" href="https://ai-horizon-labs.github.io/" target="_blank" rel="noopener">
+        <span class="group__logo"><img src="assets/img/ai-horizon-labs.png" alt="AI Horizon Labs — Explorando Novas Fronteiras da Inteligência Artificial" width="491" height="120"></span>
+        <span class="group__desc"><strong>AI Horizon Labs</strong> · membro do grupo de pesquisa</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===================== Conteúdo principal ===================== -->
+  <main class="main">
+
+    <nav class="tabs" aria-label="Seções">
+      <a href="#visao-geral" class="is-active">Visão geral</a>
+      <a href="#publicacoes">Publicações <span class="count" id="pubCount">1</span></a>
+      <a href="#software">Software</a>
+      <a href="#formacao">Formação</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <!-- ---------- Visão geral ---------- -->
+    <section id="visao-geral" class="section" data-searchable>
+      <div class="card">
+        <h2 class="section__title">Sobre</h2>
+        <p>
+          Engenheiro de Computação pela Universidade Federal de Uberlândia e mestrando no
+          <strong>Programa de Pós-Graduação em Engenharia Elétrica (PPGEELT/UFU)</strong>, na linha de
+          Processamento Digital de Sinais e Redes de Comunicação, com ênfase em Segurança da Informação.
+          Bolsista CAPES.
+        </p>
+        <p>
+          Minha pesquisa trata de <strong>detecção e prevenção de intrusões em subestações digitais</strong>.
+          Mensagens IEC 61850 GOOSE trafegam em poucos milissegundos, o que deixa pouco espaço para um IDS em
+          software fora do caminho do pacote. Uso modelos de linguagem (LLMs) para extrair indicadores de ataque
+          (<em>red flags</em>) de amostras rotuladas e convertê-los em regras determinísticas e auditáveis,
+          compiladas em P4 e executadas no plano de dados de switches programáveis (BMv2 e Intel Tofino).
+        </p>
+
+        <ol class="pipeline" aria-label="Pipeline de pesquisa">
+          <li><span>01</span><strong>Ingestão</strong><small>Tráfego GOOSE rotulado (ERENO)</small></li>
+          <li><span>02</span><strong>Red flags</strong><small>LLM identifica desvios de comportamento</small></li>
+          <li><span>03</span><strong>Regras</strong><small>Regras de detecção determinísticas</small></li>
+          <li><span>04</span><strong>Plano de dados</strong><small>Compilação P4 → switch programável</small></li>
+        </ol>
+
+        <div class="member-strip">
+          <img src="assets/img/ai-horizon-labs-simbolo.png" alt="" width="44" height="44">
+          <p>Pesquisa desenvolvida no <a href="https://ai-horizon-labs.github.io/" target="_blank" rel="noopener">AI Horizon Labs</a>, grupo dedicado a explorar novas fronteiras da inteligência artificial.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card__title">Orientação</h2>
+          <ul class="people">
+            <li>
+              <a href="http://lattes.cnpq.br/0745957106999584" target="_blank" rel="noopener">Prof. Dr. Éderson Rosa da Silva</a>
+              <span>Orientador · PPGEELT/UFU</span>
+            </li>
+            <li>
+              <a href="http://lattes.cnpq.br/9401130360785458" target="_blank" rel="noopener">Prof. Dr. Silvio E. Quincozes</a>
+              <span>Coorientador · PPGCO/UFU · UNIPAMPA</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 class="card__title">Em números</h2>
+          <dl class="stats">
+            <div><dt>Publicações</dt><dd id="statPubs">1</dd></div>
+            <div><dt>Ferramentas abertas</dt><dd>2</dd></div>
+            <div><dt>Início do mestrado</dt><dd>2026</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Publicações ---------- -->
+    <section id="publicacoes" class="section">
+      <div class="card">
+        <div class="section__head">
+          <h2 class="section__title">Publicações</h2>
+          <div class="filters" role="group" aria-label="Filtrar por ano">
+            <button type="button" class="filter is-active" data-year="all">Todas</button>
+            <button type="button" class="filter" data-year="2026">2026</button>
+          </div>
+        </div>
+
+        <div class="table-head" aria-hidden="true">
+          <span>Título</span><span>Ano</span>
+        </div>
+
+        <ul class="pubs" id="pubs">
+          <li class="pub" data-year="2026" data-searchable
+              data-keywords="LLM GOOSE IEC 61850 detecção de intrusão prevenção regras red flags P4 Tofino ERENO subestação smart grid SBRC">
+            <div class="pub__main">
+              <a class="pub__title" href="https://sol.sbc.org.br/index.php/sbrc_estendido/article/view/42585" target="_blank" rel="noopener">
+                From Red Flags to Detection Rules: An LLM-driven Pipeline for Real-Time GOOSE Intrusion Detection and Prevention
+              </a>
+              <p class="pub__authors"><strong>L. A. Martins</strong>, C. B. Quincozes, G. Siervo, S. E. Quincozes, M. C. Luizelli</p>
+              <p class="pub__venue">Anais Estendidos do Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos (SBRC 2026) — Salão de Ferramentas</p>
+              <div class="pub__actions">
+                <a class="tag tag--pdf" href="https://sol.sbc.org.br/index.php/sbrc_estendido/article/download/42585/42352/" target="_blank" rel="noopener">PDF</a>
+                <a class="tag" href="https://doi.org/10.5753/sbrc_estendido.2026.23263" target="_blank" rel="noopener">DOI</a>
+                <button class="tag" type="button" data-cite="sbrc2026">Citar</button>
+                <span class="badge">Ferramenta</span>
+              </div>
+            </div>
+            <div class="pub__year">2026</div>
+          </li>
+        </ul>
+        <p class="empty" id="pubsEmpty" hidden>Nenhuma publicação corresponde à busca.</p>
+      </div>
+    </section>
+
+    <!-- ---------- Software ---------- -->
+    <section id="software" class="section">
+      <div class="card">
+        <div class="section__head">
+          <h2 class="section__title">Software e dados</h2>
+          <a class="link-more" href="https://github.com/lucastuxnet?tab=repositories" target="_blank" rel="noopener">Ver todos no GitHub →</a>
+        </div>
+
+        <div class="repos repos--featured">
+          <a class="repo" href="https://github.com/lucastuxnet/IDS_LLM_IEC61850" target="_blank" rel="noopener" data-searchable
+             data-keywords="LLM regras GOOSE IEC 61850 Groq OpenRouter detecção de intrusão">
+            <span class="repo__kicker">Destaque</span>
+            <h3>IDS_LLM_IEC61850</h3>
+            <p>Ferramenta unificada de geração de regras de detecção GOOSE por LLM, com múltiplos provedores (Groq e OpenRouter).</p>
+            <span class="repo__meta"><i class="dot dot--py"></i>Python</span>
+          </a>
+          <a class="repo" href="https://github.com/lucastuxnet/GOOSE_Conversor" target="_blank" rel="noopener" data-searchable
+             data-keywords="rules2p4 P4 TNA Tofino BF-Runtime conversor regras plano de dados">
+            <span class="repo__kicker">Destaque</span>
+            <h3>GOOSE_Conversor · rules2p4</h3>
+            <p>Conversor de regras de detecção para programas P4 (TNA) e entradas BF-Runtime, validado no simulador Intel Tofino.</p>
+            <span class="repo__meta"><i class="dot dot--py"></i>Python · P4</span>
+          </a>
+        </div>
+
+        <h3 class="subhead">Repositórios recentes</h3>
+        <div class="repos" id="repos" aria-live="polite">
+          <div class="repo repo--skeleton"></div>
+          <div class="repo repo--skeleton"></div>
+          <div class="repo repo--skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Formação ---------- -->
+    <section id="formacao" class="section" data-searchable>
+      <div class="card">
+        <h2 class="section__title">Formação</h2>
+        <ol class="timeline">
+          <li>
+            <span class="timeline__when">2026 — atual</span>
+            <strong>Mestrado em Engenharia Elétrica</strong>
+            <span>PPGEELT · Universidade Federal de Uberlândia</span>
+            <small>Processamento Digital de Sinais e Redes de Comunicação — ênfase em Segurança da Informação. Bolsista CAPES.</small>
+          </li>
+          <li>
+            <span class="timeline__when">2026 — atual</span>
+            <strong>Aluno especial — Mestrado em Ciência da Computação</strong>
+            <span>PPGCO · Universidade Federal de Uberlândia</span>
+            <small>Linha de Sistemas Operacionais e Segurança da Informação.</small>
+          </li>
+          <li>
+            <span class="timeline__when">Graduação</span>
+            <strong>Bacharelado em Engenharia de Computação</strong>
+            <span>Universidade Federal de Uberlândia</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ---------- Contato ---------- -->
+    <section id="contato" class="section">
+      <div class="card contact">
+        <div>
+          <h2 class="section__title">Contato e colaboração</h2>
+          <p>Tem interesse em segurança de redes elétricas, IEC 61850, planos de dados programáveis ou LLMs aplicados à detecção de intrusão? Escreva para mim.</p>
+          <p class="contact__addr">Bloco 5M · Campus Santa Mônica · UFU — Uberlândia, MG</p>
+        </div>
+        <div class="contact__actions">
+          <a class="btn btn--primary" href="mailto:lucas.martins@ufu.br">lucas.martins@ufu.br</a>
+          <button class="btn" type="button" data-copy="lucas.martins@ufu.br">Copiar e-mail</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="footer__brand"><img src="assets/img/brand/simbolo-cor.svg" alt="" width="22" height="22">© <span id="year">2026</span> Lucas A. Martins · pwned.com.br · <a href="marca.html">Marca</a></span>
+      <span>
+        <a href="https://orcid.org/0009-0001-9451-156X" target="_blank" rel="noopener">ORCID</a> ·
+        <a href="http://lattes.cnpq.br/9044670798242288" target="_blank" rel="noopener">Lattes</a> ·
+        <a href="https://scholar.google.com.br/citations?hl=pt-BR&amp;user=w0TW6vgAAAAJ" target="_blank" rel="noopener">Scholar</a> ·
+        <a href="https://github.com/lucastuxnet" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </footer>
+  </main>
+</div>
+
+<!-- ===================== Modal "Citar" ===================== -->
+<dialog class="modal" id="citeModal" aria-labelledby="citeTitle">
+  <div class="modal__head">
+    <h2 id="citeTitle">Citar</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>
+    </button>
+  </div>
+  <div class="modal__tabs" role="tablist">
+    <button role="tab" type="button" data-fmt="abnt" aria-selected="true">ABNT</button>
+    <button role="tab" type="button" data-fmt="apa" aria-selected="false">APA</button>
+    <button role="tab" type="button" data-fmt="bibtex" aria-selected="false">BibTeX</button>
+  </div>
+  <pre class="modal__body" id="citeBody"></pre>
+  <div class="modal__foot">
+    <button class="btn btn--primary" type="button" id="citeCopy">Copiar</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
